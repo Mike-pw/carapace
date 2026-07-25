@@ -1,10 +1,11 @@
-# my-carapace-site
+# carapace-cms.com
 
-A [carapace-cms](https://www.npmjs.com/package/carapace-cms) site — a
-git-native blog with no headless CMS and no API layer between content and
-site. Posts are pre-sanitized HTML + JSON metadata sidecars, living in a
-separate content repo, pulled in and read straight from disk at build time.
-An MCP server is the only writer to that content repo.
+The real, live [carapace-cms](https://www.npmjs.com/package/carapace-cms)
+site — a git-native blog with no headless CMS and no API layer between
+content and site. Posts are pre-sanitized HTML + JSON metadata sidecars,
+living in a separate content repo (`carapace-content`), pulled in and read
+straight from disk at build time. An MCP server is the only writer to that
+content repo.
 
 This repo is thin by design: entry files, config, and `wrangler.toml`s only.
 All the actual logic (the sanitizer, build orchestrator, MCP server, Workers)
@@ -26,8 +27,9 @@ pointing at a real content repo rather than a local sibling checkout at
 ## Content
 
 Content lives in a separate sibling repo, not committed here.
-`scripts/pull-content.mjs` clones or pulls it into `content/` before
-`dev`/`build` (see `CONTENT_REPO`/`CONTENT_REPO_TOKEN` in `.env.example`).
+`carapace pull-content` (run automatically as part of `npm run dev`/`build`)
+clones or pulls it into `content/` (see `CONTENT_REPO`/`CONTENT_REPO_TOKEN`
+in `.env.example`).
 
 Content is organized into **collections** — `blog` (posts), `docs`, and
 `tokens` (site-wide design values, a singleton) — each its own top-level
@@ -66,9 +68,9 @@ for the full list with detailed comments — the essentials:
 
 ## Hosting
 
-Deploy the app repo to [Cloudflare Pages](https://pages.cloudflare.com/) via
-its git integration: build command `npm run build`, output directory `dist`,
-with `CONTENT_REPO`/`CONTENT_REPO_TOKEN`/`NODE_ENV=production` set as project
+Deployed to [Cloudflare Pages](https://pages.cloudflare.com/) via its git
+integration: build command `npm run build`, output directory `dist`, with
+`CONTENT_REPO`/`CONTENT_REPO_TOKEN`/`NODE_ENV=production` set as project
 environment variables. Every push to `main` triggers a fresh build.
 
 Content lives in a separate repo, so pushing to it doesn't trigger a
@@ -78,13 +80,17 @@ Deploy Hook (`CLOUDFLARE_DEPLOY_HOOK_URL`, from the Pages project's Settings
 
 ## Workers (optional)
 
-Three Cloudflare Workers live in `workers/`, each with its own
-`wrangler.toml` and dev/deploy npm scripts (`preview`, `scheduler`,
-`mcp-remote`) plus a fourth (`image-upload`) and an ISR variant (`isr`) for
-production edge-caching. Each `wrangler.toml` documents what it needs —
-start with `workers/mcp-remote/wrangler.toml`'s comments if you want a
-remote MCP connector (e.g. for Claude's workspace connector) with no local
-install required for your editors.
+Five Cloudflare Workers live in `workers/` (`preview`, `scheduler`,
+`mcp-remote`, `image-upload`, `isr`), each with its own `wrangler.toml` and
+dev/deploy npm scripts — see `workers/README.md` for what these are and
+which files you're actually meant to edit.
+
+## One-time setup helpers
+
+`setup/` holds scripts you run once during initial install (or rarely, to
+rotate a secret) — `create-github-app.ts`, `find-github-app-installation.ts`,
+`setup-mcp-remote-secrets.ts`. Safe to ignore once your site is up and
+running.
 
 ## Learn more
 
