@@ -10,7 +10,7 @@ CONTENT_REPO_OWNER = "Mike-pw"
 CONTENT_REPO_NAME = "carapace-content"
 # Your real production origin — the preview Worker loads production's
 # actual, current CSS/font files rather than bundling its own copy.
-PRODUCTION_ORIGIN = "https://YOUR_DOMAIN.example"
+PRODUCTION_ORIGIN = "https://carapace-52x.pages.dev"
 
 [observability]
 enabled = true

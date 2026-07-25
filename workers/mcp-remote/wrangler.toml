@@ -24,8 +24,8 @@ MCP_TOOL_ALLOWLIST = "describe_collections,describe_components,list_entries,read
 # then paste the ids it prints below.
 [[kv_namespaces]]
 binding = "OAUTH_KV"
-id = "00000000000000000000000000000000"
-preview_id = "00000000000000000000000000000000"
+id = "697fe44d914b4624a253686b62ae0609"
+preview_id = "7a5d23d56f6a40b1a8e30b28fdf5b099"
 
 [observability]
 enabled = true

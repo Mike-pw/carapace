@@ -18,7 +18,7 @@ crons = ["0 * * * *"]
 [vars]
 CONTENT_REPO_OWNER = "Mike-pw"
 CONTENT_REPO_NAME = "carapace-content"
-CLOUDFLARE_ACCOUNT_ID = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+CLOUDFLARE_ACCOUNT_ID = "8d1999ec5f0575c8ce76ae8d923938fe"
 CLOUDFLARE_PAGES_PROJECT = "carapace"
 
 [observability]

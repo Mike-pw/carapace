@@ -11,7 +11,7 @@ compatibility_date = "2026-07-18"
 # your own with: wrangler r2 bucket create YOUR_R2_BUCKET_NAME
 [[r2_buckets]]
 binding = "BUCKET"
-bucket_name = "YOUR_R2_BUCKET_NAME"
+bucket_name = "carapace"
 
 # Daily sweep of anything left in tmp/ past its TTL — the backstop for
 # uploads that were never actually consumed by add_image_url.
