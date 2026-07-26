@@ -35,10 +35,10 @@ preview_id = "7a5d23d56f6a40b1a8e30b28fdf5b099"
 enabled = true
 
 # Secrets — set all of them in one run via:
-#   node --env-file-if-exists=.env.local scripts/setup-mcp-remote-secrets.ts
+#   node --env-file-if-exists=.env.local node_modules/carapace-cms/bin/carapace.js setup-secrets
 # (add --dry-run first to see exactly what's still missing). That script
-# generates STATE_SIGNING_KEY/SETUP_SECRET itself and reads the GitHub App
-# values scripts/create-github-app.ts + scripts/find-github-app-installation.ts
+# generates STATE_SIGNING_KEY itself and reads the GitHub App
+# values setup/create-github-app.ts + setup/find-github-app-installation.ts
 # already wrote to .env.local — including GITHUB_APP_CLIENT_ID/SECRET,
 # which double as the OAuth sign-in identity provider too (the App's own
 # client_id/secret drive the exact same authorize/token flow a separate
@@ -47,7 +47,7 @@ enabled = true
 # Apps validate this strictly) at App settings > "Identifying and
 # authorizing users" > Callback URL >
 #   https://YOUR-WORKER-SUBDOMAIN.workers.dev/callback
-# scripts/create-github-app.ts sets this automatically via the manifest's
+# setup/create-github-app.ts sets this automatically via the manifest's
 # callback_urls field when GITHUB_APP_CALLBACK_URL is set ahead of App
 # creation.
 #
