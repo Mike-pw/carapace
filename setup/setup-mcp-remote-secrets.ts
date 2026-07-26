@@ -130,6 +130,14 @@ async function main() {
   } else {
     console.log('CLOUDFLARE_DEPLOY_HOOK_URL not set in .env.local — skipping (publish() will work, just won\'t trigger a rebuild).');
   }
+  // Also optional — deploy_status errors clearly without it rather than
+  // blocking anything else. CLOUDFLARE_ACCOUNT_ID/PAGES_PROJECT aren't
+  // secrets — they're plain [vars] in wrangler.toml, not pushed here.
+  if (process.env.CLOUDFLARE_API_TOKEN) {
+    pushSecret('CLOUDFLARE_API_TOKEN', process.env.CLOUDFLARE_API_TOKEN);
+  } else {
+    console.log('CLOUDFLARE_API_TOKEN not set in .env.local — skipping (deploy_status will error clearly until it\'s set).');
+  }
 
   console.log(DRY_RUN ? '\n[dry-run] Nothing was actually pushed.' : `\nAll secrets pushed to the ${getWorkerName()} Worker.`);
   if (!DRY_RUN) {
