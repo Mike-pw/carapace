@@ -27,7 +27,7 @@
     "image-upload:deploy": "wrangler deploy --config workers/image-upload/wrangler.toml"
   },
   "dependencies": {
-    "carapace-cms": "^1.5.0"
+    "carapace-cms": "^1.5.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260719.1",
