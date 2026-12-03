@@ -1,6 +1,6 @@
 # carapace-cms.com
 
-The real, live [carapace-cms](https://www.npmjs.com/package/carapace-cms)
+The real, live [carapace-cms](https://github.com/Mike-pw/carapace-cms)
 site — a git-native blog with no headless CMS and no API layer between
 content and site. Posts are pre-sanitized HTML + JSON metadata sidecars,
 living in a separate content repo (`carapace-content`), pulled in and read
